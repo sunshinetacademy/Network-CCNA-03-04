@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunshine T Academy | Networking — Lecture 3 & 4</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#132840;--ink:#edf6ff;--muted:#a9bdd2;--cyan:#46e0d0;--blue:#6ca8ff;--gold:#ffd166;--line:#29425e;--green:#79e2a7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,#16365a 0,transparent 34%),radial-gradient(circle at 90% 15%,#123e48 0,transparent 25%),var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
+a{color:var(--cyan)}.wrap{max-width:1100px;margin:auto;padding:24px}.hero{padding:38px 30px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(125deg,rgba(20,47,75,.96),rgba(8,23,40,.95));position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #46e0d033;border-radius:50%;left:-70px;top:-95px;box-shadow:0 0 0 30px #46e0d010,0 0 0 65px #46e0d008}.brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}.logo{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07111f;font-weight:900;font-size:20px;box-shadow:0 8px 30px #46e0d033}.brand small{color:var(--cyan);letter-spacing:.08em;font-weight:700}.hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.2;margin:28px 0 12px;position:relative;z-index:1}.hero p{max-width:780px;color:var(--muted);margin:0;position:relative;z-index:1}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative;z-index:1}.chip{border:1px solid #3b617d;background:#0b1c2e;padding:5px 12px;border-radius:999px;font-size:.9rem;color:#d7e8f8}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:10px 15px;cursor:pointer;font-weight:700}.btn:hover{border-color:var(--cyan)}.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:22px 0}.toc a{display:block;text-decoration:none;padding:16px;border:1px solid var(--line);background:#0d1c2d;border-radius:15px}.toc strong{display:block;color:var(--cyan)}.section{margin:24px 0;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(16,31,51,.96),rgba(10,24,40,.96));break-inside:avoid}.section h2{margin:0 0 8px;font-size:clamp(1.45rem,3vw,2rem)}.section h3{color:var(--cyan);margin:24px 0 8px}.kicker{color:var(--gold);font-weight:800;font-size:.85rem;letter-spacing:.04em}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:15px 0}.card{background:var(--panel2);border:1px solid var(--line);padding:16px;border-radius:15px}.card h4{margin:0 0 7px;color:var(--gold)}.callout{border-right:4px solid var(--cyan);background:#0b2937;padding:14px 17px;border-radius:10px;margin:16px 0}.warning{border-right-color:var(--gold);background:#302818}.code{direction:ltr;text-align:left;white-space:pre-wrap;background:#050d17;border:1px solid #29425e;border-radius:12px;padding:15px;color:#a9f2df;font: .95rem/1.7 Consolas,monospace;overflow-wrap:anywhere}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:14px 0;min-width:520px}th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}th{background:#17344e;color:var(--cyan)}tr:nth-child(even) td{background:#0b1b2b}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;margin:10px 0;padding:12px 48px 12px 12px;background:#0b1b2b;border:1px solid var(--line);border-radius:12px;position:relative}.steps li:before{content:counter(step);position:absolute;right:12px;top:12px;width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:var(--cyan);color:#06111c;font-weight:900}.quiz details{border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin:10px 0;background:#0b1b2b}.quiz summary{cursor:pointer;font-weight:700}.answer{color:var(--green);padding-top:8px}.checklist label{display:block;margin:8px 0}.checklist input{accent-color:var(--cyan);transform:scale(1.15);margin-left:8px}.footer{text-align:center;color:var(--muted);padding:25px 10px}.pill{display:inline-block;color:#06111c;background:var(--green);padding:2px 9px;border-radius:999px;font-weight:800;font-size:.8rem}
+@media(max-width:600px){.wrap{padding:12px}.hero{padding:25px 18px}.section{padding:18px}.brand{align-items:flex-start}.logo{flex:0 0 50px;width:50px;height:50px}}
+@media print{body{background:white;color:#172334;font-size:11pt}.wrap{max-width:none;padding:0}.hero,.section,.toc a,.card,.callout,.steps li,.quiz details{background:white!important;color:#172334!important;border-color:#aaa;box-shadow:none}.hero p,.muted,.footer{color:#46576b}.brand small,.section h3,.card h4,th{color:#123e55}.code{background:#f3f5f7;color:#172334;border-color:#aaa}.toolbar,.toc{display:none}.section{break-before:page}.hero{break-after:page}.quiz details{break-inside:avoid}a{color:#123e55}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="brand"><div class="logo">ST</div><div><small>SUNSHINE T ACADEMY</small><div><strong>Networking Fundamentals</strong></div><span class="muted">بنحوّل الحلم لكود — وخلّي الشبكات مفهومة خطوة بخطوة</span></div></div>
+  <h1>الشبكات — المحاضرتان الثالثة والرابعة</h1>
+  <p>مذكرة تعليمية تفاعلية للطالب والمدرّب: من فهم عناوين IP وSubnet Mask إلى التعرّف على أجهزة الشبكة وطريقة انتقال البيانات داخل الشبكة المحلية.</p>
+  <div class="chips"><span class="chip">Lecture 03 · IP Addressing</span><span class="chip">Lecture 04 · Network Devices & Ethernet</span><span class="chip">Arabic RTL</span><span class="chip">Beginner Friendly</span></div>
+</header>
+<div class="toolbar"><button class="btn" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">إظهار كل الإجابات</button><button class="btn" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">إخفاء الإجابات</button></div>
+<nav class="toc">
+<a href="#l3"><strong>المحاضرة الثالثة</strong>IP Addressing & Subnet Mask</a>
+<a href="#l4"><strong>المحاضرة الرابعة</strong>Network Devices & Ethernet</a>
+<a href="#revision"><strong>مراجعة مشتركة</strong>أسئلة وإجابات وواجب</a>
+</nav>
+
+<section class="section" id="l3">
+<div class="kicker">LECTURE 03 · المحاضرة الثالثة</div>
+<h2>عناوين IP وSubnet Mask</h2>
+<p class="muted">الفكرة الأساسية: عشان جهاز يقدر يتواصل مع جهاز تاني عبر الشبكة، لازم يكون عنده عنوان منطقي يساعدنا نحدد الجهاز والشبكة اللي موجود فيها.</p>
+<div class="grid">
+<div class="card"><h4>أهداف المحاضرة</h4><ul><li>شرح وظيفة عنوان IP.</li><li>التمييز بين IPv4 وIPv6 بشكل مبدئي.</li><li>فهم Public وPrivate IP.</li><li>قراءة Subnet Mask وفهم دورها.</li><li>التمييز بين IP وMAC Address.</li></ul></div>
+<div class="card"><h4>مصطلحات أساسية</h4><p><b>IP Address:</b> عنوان منطقي للشبكة.</p><p><b>Subnet Mask:</b> بتحدد أي جزء من العنوان للشبكة وأي جزء للأجهزة.</p><p><b>Default Gateway:</b> المسار الافتراضي للخروج لشبكات أخرى.</p></div>
+</div>
+<h3>1. يعني إيه IP Address؟</h3>
+<p>تخيّل إن الشبكة مدينة، وكل جهاز فيها له عنوان يساعد البيانات توصل للمكان الصحيح. عنوان الـ IP هو عنوان منطقي بيستخدمه بروتوكول الإنترنت لتحديد واجهة شبكة والتواصل معها. العنوان ممكن يتغير حسب الشبكة وإعداداتها، ومش شرط يكون ثابتًا طول الوقت.</p>
+<div class="callout"><b>مثال:</b> جهاز كمبيوتر عنوانه <span dir="ltr">192.168.1.10</span>، والراوتر غالبًا عنوانه داخل الشبكة <span dir="ltr">192.168.1.1</span>. المثال للتوضيح فقط؛ عناوين الشبكات الفعلية بتختلف حسب الإعدادات.</div>
+<h3>2. IPv4 مقابل IPv6</h3>
+<div class="table-wrap"><table><thead><tr><th>وجه المقارنة</th><th>IPv4</th><th>IPv6</th></tr></thead><tbody>
+<tr><td>شكل العنوان</td><td>أربع خانات عشرية مفصولة بنقاط</td><td>مجموعات سداسية عشرية مفصولة بنقطتين</td></tr>
+<tr><td>مثال</td><td><span dir="ltr">192.168.1.10</span></td><td><span dir="ltr">2001:db8::10</span> (مثال توثيقي)</td></tr>
+<tr><td>حجم العنوان</td><td>32 bit</td><td>128 bit</td></tr>
+<tr><td>الفكرة</td><td>شائع جدًا في الشبكات الحالية</td><td>مساحة عناوين أكبر بكثير</td></tr>
+</tbody></table></div>
+<p>عنوان IPv4 بيتكوّن من 32 بت، مقسمة إلى أربع خانات (كل خانة 8 بت) وقيمة كل خانة من 0 إلى 255. أما IPv6 فطوله 128 بت، واتصمم ضمن أمور أخرى لتوفير مساحة عناوين أكبر.</p>
+<h3>3. Private IP وPublic IP</h3>
+<div class="grid">
+<div class="card"><h4>Private IP</h4><p>بيُستخدم داخل الشبكات الخاصة، مثل شبكة البيت أو معمل الكمبيوتر، ومش بيتم توجيهه مباشرة عبر الإنترنت العام.</p><p><b>نطاقات IPv4 الخاصة:</b></p><ul><li><span dir="ltr">10.0.0.0 – 10.255.255.255</span></li><li><span dir="ltr">172.16.0.0 – 172.31.255.255</span></li><li><span dir="ltr">192.168.0.0 – 192.168.255.255</span></li></ul></div>
+<div class="card"><h4>Public IP</h4><p>عنوان قابل للاستخدام على الإنترنت العام وفقًا لقواعد التخصيص والتوجيه. غالبًا مزوّد خدمة الإنترنت بيوفّره للراوتر أو للشبكة.</p><p>وجود Public IP وحده لا يعني أن أي جهاز يمكنه الوصول إليك؛ الجدار الناري وإعدادات الراوتر وسياسات الشبكة ما زالت مهمة.</p></div>
+</div>
+<div class="callout warning"><b>معلومة مهمة:</b> ما تخلطش بين Private IP وبين عنوان غير صالح؛ العناوين الخاصة صحيحة ومفيدة داخل الشبكات الخاصة، لكنها تحتاج عادةً إلى ترجمة عناوين (NAT) أو آلية مناسبة للوصول إلى الإنترنت.</div>
+<h3>4. ما هو Subnet Mask؟</h3>
+<p>الـ Subnet Mask بتساعد الجهاز يحدد هل عنوان الوجهة داخل نفس الشبكة المحلية أم يحتاج يرسل البيانات إلى الـ Default Gateway. في IPv4، بتوضح بتات الشبكة وبتات الأجهزة داخل الشبكة.</p>
+<div class="grid">
+<div class="card"><h4>مثال تقليدي</h4><p><span dir="ltr">IP: 192.168.1.10</span></p><p><span dir="ltr">Mask: 255.255.255.0</span></p><p>ويمكن كتابتها اختصارًا <span dir="ltr">/24</span>.</p></div>
+<div class="card"><h4>يعني إيه /24؟</h4><p>أول 24 بت مخصصة لجزء الشبكة، ويتبقى 8 بت لجزء الأجهزة. في شبكة IPv4 تقليدية /24، توجد 256 قيمة عنوان إجمالًا، وعادةً 254 عنوانًا قابلًا للإسناد للأجهزة في الشبكة المحلية المعتادة.</p></div>
+</div>
+<h3>5. تطبيق عملي: هل الجهازان في نفس الشبكة؟</h3>
+<p>لنفترض أن لدينا جهازين بالقيم التالية:</p>
+<div class="code">PC-A: 192.168.1.10 /24
+PC-B: 192.168.1.25 /24</div>
+<p>العنوانين ينتميان إلى الشبكة نفسها <span dir="ltr">192.168.1.0/24</span>، وبالتالي يمكنهما عادةً التواصل مباشرةً داخل الشبكة المحلية إذا كانت إعدادات الشبكة سليمة ولا توجد قواعد تمنع ذلك.</p>
+<p>مثال آخر:</p>
+<div class="code">PC-A: 192.168.1.10 /24
+PC-C: 192.168.2.25 /24</div>
+<p>هنا الشبكتان مختلفتان؛ التواصل بينهما يحتاج عادةً إلى جهاز توجيه (Router) أو طبقة ثالثة قادرة على التوجيه، مع وجود إعدادات صحيحة.</p>
+<h3>6. الفرق بين IP Address وMAC Address</h3>
+<div class="table-wrap"><table><thead><tr><th>IP Address</th><th>MAC Address</th></tr></thead><tbody><tr><td>عنوان منطقي يُستخدم للتوجيه بين الشبكات.</td><td>معرّف على مستوى طبقة ربط البيانات لواجهة الشبكة، ويُستخدم داخل الشبكة المحلية في Ethernet.</td></tr><tr><td>قد يتغير عند الانتقال لشبكة مختلفة.</td><td>غالبًا يكون مُعيّنًا للواجهة من المصنع، لكن يمكن تغييره برمجيًا في بعض الأنظمة.</td></tr><tr><td>مثال IPv4: <span dir="ltr">192.168.1.10</span></td><td>مثال: <span dir="ltr">A4:5E:60:12:34:56</span></td></tr></tbody></table></div>
+<div class="callout"><b>قاعدة سهلة للحفظ:</b> الـ IP بيساعد في معرفة الشبكة والوجهة المنطقية، والـ MAC بيساعد في توصيل الإطار داخل الشبكة المحلية. كل واحد له وظيفة مختلفة ومكمّلة للتاني.</div>
+<h3>نشاط داخل المحاضرة</h3>
+<ol class="steps"><li>اكتب عنوان IP الخاص بجهازك من إعدادات الشبكة، لو متاح ومسموح في بيئة التدريب.</li><li>حدّد هل هو IPv4 أم IPv6.</li><li>اكتب الـ Subnet Mask والـ Default Gateway الظاهرين في الإعدادات.</li><li>ناقش مع المدرّب: هل العنوان Private أم Public؟ ولماذا؟ لا تنشر عنوانك العام أو معلومات اتصالك الخاصة في مكان عام.</li></ol>
+<h3>ملخص المحاضرة الثالثة</h3>
+<ul><li>IP عنوان منطقي لواجهة شبكة.</li><li>IPv4 طوله 32 بت، وIPv6 طوله 128 بت.</li><li>Private IP للاستخدام داخل الشبكات الخاصة، وPublic IP قابل للتوجيه على الإنترنت العام وفقًا للإعدادات.</li><li>Subnet Mask تحدد جزء الشبكة وجزء الأجهزة.</li><li>Default Gateway يساعد في الوصول إلى شبكات أخرى.</li><li>IP وMAC ليسا الشيء نفسه؛ لكل منهما دور مختلف.</li></ul>
+</section>
+
+<section class="section" id="l4">
+<div class="kicker">LECTURE 04 · المحاضرة الرابعة</div>
+<h2>أجهزة الشبكات وEthernet</h2>
+<p class="muted">في المحاضرة دي هنحوّل المفاهيم إلى صورة عملية: مين بيربط الأجهزة؟ مين بيختار الطريق؟ وإزاي البيانات تتحرك داخل الشبكة المحلية؟</p>
+<div class="grid">
+<div class="card"><h4>أهداف المحاضرة</h4><ul><li>التعرف على Switch وRouter وAccess Point وModem.</li><li>فهم الفرق بين Hub وSwitch.</li><li>التعرف على Ethernet وFrames بشكل مبسط.</li><li>ربط الأجهزة في مخطط شبكة صغير.</li><li>فهم دور الـ Gateway في الاتصال خارج الشبكة.</li></ul></div>
+<div class="card"><h4>مصطلحات اليوم</h4><p><b>Switch:</b> يربط أجهزة داخل LAN.</p><p><b>Router:</b> يوجّه البيانات بين شبكات IP مختلفة.</p><p><b>Ethernet:</b> تقنية شائعة للشبكات المحلية السلكية.</p></div>
+</div>
+<h3>1. الأجهزة الأساسية في الشبكات</h3>
+<div class="grid">
+<div class="card"><h4>Switch — السويتش</h4><p>بيربط أجهزة متعددة داخل الشبكة المحلية LAN. في Ethernet، بيتعلم عناوين MAC ومنافذ الوصول إليها، وبيستخدم جدول MAC لتوجيه الإطارات إلى المنفذ المناسب عند معرفة الوجهة.</p><p><span class="pill">غالبًا داخل LAN</span></p></div>
+<div class="card"><h4>Router — الراوتر</h4><p>بيربط شبكات IP مختلفة وبيختار مسار توجيه للحزم. في البيت غالبًا الجهاز المسمى Router يجمع وظائف أخرى مثل Wi‑Fi وNAT وFirewall.</p><p><span class="pill">بين الشبكات</span></p></div>
+<div class="card"><h4>Access Point — نقطة الوصول</h4><p>بتتيح للأجهزة اللاسلكية الاتصال بالشبكة، وغالبًا بتربط عملاء Wi‑Fi بالشبكة المحلية السلكية.</p><p><span class="pill">Wi‑Fi إلى LAN</span></p></div>
+<div class="card"><h4>Modem / ONT</h4><p>يوفّر واجهة اتصال بخدمة مزود الإنترنت حسب نوع الخط؛ قد يكون DSL Modem أو Cable Modem أو Optical Network Terminal للألياف.</p><p><span class="pill">وصلة مزود الخدمة</span></p></div>
+<div class="card"><h4>Hub — الهَب</h4><p>جهاز قديم في الشبكات السلكية؛ يكرر الإشارة إلى المنافذ الأخرى بدل اتخاذ قرار ذكي بناءً على MAC. السويتش هو الأكثر شيوعًا حاليًا.</p></div>
+<div class="card"><h4>Firewall — الجدار الناري</h4><p>يراقب حركة المرور ويطبّق قواعد للسماح أو المنع. قد يكون جهازًا مستقلًا أو وظيفة داخل الراوتر أو نظام تشغيل.</p></div>
+</div>
+<h3>2. الفرق بين Switch وRouter</h3>
+<div class="table-wrap"><table><thead><tr><th>المقارنة</th><th>Switch</th><th>Router</th></tr></thead><tbody>
+<tr><td>المهمة الأساسية</td><td>ربط أجهزة الشبكة المحلية وتمرير Ethernet frames.</td><td>ربط شبكات IP مختلفة وتوجيه packets بينها.</td></tr>
+<tr><td>معلومات مهمة يستخدمها</td><td>عناوين MAC وجدول MAC في السويتش التقليدي.</td><td>عناوين IP وجدول التوجيه Routing Table.</td></tr>
+<tr><td>مثال استخدام</td><td>توصيل أجهزة معمل كمبيوتر ببعضها.</td><td>توصيل شبكة المنزل بالإنترنت أو بشبكة أخرى.</td></tr>
+</tbody></table></div>
+<div class="callout warning"><b>تنبيه:</b> الأجهزة الحديثة قد تجمع وظائف متعددة، وبعض السويتشات المتقدمة تستطيع التوجيه أيضًا. الجدول هنا يشرح الوظيفة الأساسية لكل جهاز.</div>
+<h3>3. ما هي LAN وWAN؟</h3>
+<div class="grid">
+<div class="card"><h4>LAN — Local Area Network</h4><p>شبكة ضمن مساحة محدودة نسبيًا، مثل منزل أو مكتب أو معمل. قد تضم أجهزة سلكية ولاسلكية.</p></div>
+<div class="card"><h4>WAN — Wide Area Network</h4><p>شبكة تربط مواقع أو شبكات عبر مسافات أوسع. الإنترنت مثال مشهور على شبكة واسعة مترابطة عالميًا.</p></div>
+</div>
+<h3>4. Ethernet وMAC Address وFrame</h3>
+<p>Ethernet من أشهر تقنيات الشبكات المحلية السلكية. البيانات على Ethernet تُنقل في وحدات اسمها Frames. من ضمن معلومات الإطار عناوين MAC للمصدر والوجهة، بالإضافة إلى بيانات أخرى مثل نوع المحتوى وفحص الأخطاء.</p>
+<div class="code">Application Data
+      ↓
+IP Packet
+      ↓
+Ethernet Frame  →  Physical medium (cable)
+      ↓
+Switch forwards the frame based on its MAC table</div>
+<p>المخطط للتوضيح المبسط. في الإرسال الحقيقي، كل طبقة تضيف معلومات تحكم مناسبة، وقد تتغير تفاصيل التغليف حسب البروتوكول والوسيط.</p>
+<h3>5. ماذا يحدث عندما يرسل جهاز بيانات لجهاز آخر؟</h3>
+<ol class="steps"><li>التطبيق يجهّز البيانات التي يريد إرسالها.</li><li>طبقة الشبكة تجهّز IP Packet فيها عنوان المصدر والوجهة.</li><li>في Ethernet، تُغلّف الحزمة داخل Frame مناسب للشبكة المحلية.</li><li>السويتش يقرأ عنوان MAC للوجهة ويستخدم جدول MAC لتحديد المنفذ المناسب، إذا كان يعرفه.</li><li>لو كانت الوجهة خارج الشبكة المحلية، يرسل الجهاز الإطار إلى MAC الخاص بالـ Default Gateway، ثم يقوم الراوتر بالتوجيه بناءً على عنوان IP.</li></ol>
+<div class="callout"><b>مهم جدًا:</b> عنوان MAC الذي يستخدمه الجهاز كوجهة داخل الإطار يختلف حسب ما إذا كانت الوجهة محلية أو خارج الشبكة. عند إرسال البيانات إلى شبكة أخرى، تكون وجهة إطار Ethernet المحلي عادةً واجهة الـ Default Gateway، بينما يظل عنوان IP الوجهة هو عنوان الجهاز النهائي.</div>
+<h3>6. رسم شبكة منزلية بسيطة</h3>
+<div class="code">                 Internet
+                    |
+              [Modem / ONT]
+                    |
+                 [Router]
+                 /      \
+            Wi‑Fi        [Switch]
+           /    \        /     \
+       Phone  Laptop    PC1     PC2</div>
+<p>هذا رسم مفاهيمي؛ في أجهزة المنزل المدمجة قد تكون وظائف المودم والراوتر ونقطة الوصول والسويتش داخل جهاز واحد.</p>
+<h3>7. نشاط عملي جماعي</h3>
+<p>ارسموا شبكة لمعمل فيه 8 أجهزة كمبيوتر، وطابعة شبكية، ونقطة Wi‑Fi، واتصال إنترنت. وضّحوا الأجهزة المطلوبة وارسموا خطوط الاتصال، ثم ناقشوا الأسئلة التالية:</p>
+<ul><li>أي جهاز يربط أجهزة الكمبيوتر السلكية داخل الشبكة؟</li><li>أي جهاز يربط الشبكة بشبكة أخرى أو بالإنترنت؟</li><li>كيف سيتصل الهاتف بالشبكة؟</li><li>لماذا لا يُعدّ الـ Switch بديلًا كاملًا عن الـ Router في هذا السيناريو؟</li></ul>
+<h3>ملخص المحاضرة الرابعة</h3>
+<ul><li>Switch يربط الأجهزة داخل LAN ويستخدم MAC table في Ethernet.</li><li>Router يوجّه الحزم بين شبكات IP مختلفة.</li><li>Access Point يتيح اتصال Wi‑Fi بالشبكة.</li><li>Modem/ONT يوفّر واجهة اتصال بخدمة مزود الإنترنت حسب التقنية.</li><li>Ethernet ينقل البيانات محليًا في Frames.</li><li>عند الوصول إلى شبكة أخرى، غالبًا يرسل الجهاز الإطار إلى Default Gateway.</li></ul>
+</section>
+
+<section class="section quiz" id="revision">
+<div class="kicker">REVIEW · مراجعة المحاضرتين</div>
+<h2>أسئلة سريعة مع إجابات قابلة للفتح</h2>
+<p class="muted">حاول تجاوب بنفسك الأول، وبعدها افتح الإجابة للمراجعة.</p>
+<details><summary>1) ما الفرق الأساسي بين IPv4 وIPv6؟</summary><div class="answer">IPv4 عنوانه 32 بت ويُكتب عادةً بأربع خانات عشرية، أما IPv6 فعنوانه 128 بت ويُكتب بمجموعات سداسية عشرية.</div></details>
+<details><summary>2) ما وظيفة Subnet Mask؟</summary><div class="answer">تحدد جزء الشبكة وجزء الأجهزة في عنوان IPv4، وتساعد الجهاز على تحديد ما إذا كانت الوجهة محلية أم تحتاج إلى Default Gateway.</div></details>
+<details><summary>3) هل 192.168.1.20 عنوان Private أم Public؟</summary><div class="answer">Private؛ لأنه ضمن نطاق IPv4 الخاص 192.168.0.0/16.</div></details>
+<details><summary>4) ما الفرق بين IP وMAC؟</summary><div class="answer">IP عنوان منطقي يُستخدم في التوجيه بين الشبكات، وMAC معرّف لواجهة الشبكة يُستخدم في طبقة ربط البيانات داخل الشبكة المحلية.</div></details>
+<details><summary>5) ما الفرق الأساسي بين Switch وRouter؟</summary><div class="answer">السويتش يربط الأجهزة داخل LAN ويمرر الإطارات اعتمادًا على MAC، والراوتر يوجّه حزم IP بين شبكات مختلفة.</div></details>
+<details><summary>6) إذا كان الجهاز يرسل إلى عنوان خارج شبكته، فما دور Default Gateway؟</summary><div class="answer">يُرسل الجهاز الإطار المحلي إلى واجهة الراوتر (Default Gateway)، ثم يوجّه الراوتر الحزمة إلى الشبكة التالية وفق جدول التوجيه.</div></details>
+<details><summary>7) ما الجهاز الذي يتيح اتصال Wi‑Fi غالبًا؟</summary><div class="answer">Access Point، وقد تكون وظيفته مدمجة داخل الراوتر المنزلي.</div></details>
+<details><summary>8) جهازان: 192.168.1.10/24 و192.168.1.200/24. هل هما في نفس الشبكة؟</summary><div class="answer">نعم، كلاهما ضمن 192.168.1.0/24، بشرط سلامة إعدادات الشبكة وعدم وجود عزل أو قواعد تمنع الاتصال.</div></details>
+<h3>واجب منزلي</h3>
+<ol><li>اكتب تعريفًا بسيطًا لكل من: IP Address، Subnet Mask، Default Gateway، MAC Address.</li><li>ارسم شبكة منزلية وحدد فيها Router وAccess Point وأجهزة المستخدم.</li><li>قارن بين Switch وRouter في 4 نقاط.</li><li>حلّل المثال: <span dir="ltr">192.168.10.12/24</span> و<span dir="ltr">192.168.10.99/24</span>. هل هما في الشبكة نفسها؟ اشرح السبب.</li></ol>
+<h3>قائمة متابعة المدرّب</h3>
+<div class="checklist">
+<label><input type="checkbox"> الطالب يشرح فكرة عنوان IP بلغته.</label>
+<label><input type="checkbox"> يميّز بين IPv4 وIPv6.</label>
+<label><input type="checkbox"> يفهم دور Subnet Mask وDefault Gateway.</label>
+<label><input type="checkbox"> يميّز بين IP Address وMAC Address.</label>
+<label><input type="checkbox"> يشرح الفرق بين Switch وRouter.</label>
+<label><input type="checkbox"> يرسم شبكة صغيرة ويختار الأجهزة المناسبة.</label>
+</div>
+<h3>مراجع موثوقة للتوسع</h3>
+<ul>
+<li><a href="https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/" target="_blank" rel="noopener">Cloudflare Learning — What is an IP Address?</a></li>
+<li><a href="https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/" target="_blank" rel="noopener">Cloudflare Learning — What is a Subnet?</a></li>
+<li><a href="https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/what-is-a-network-switch.html" target="_blank" rel="noopener">Cisco — What is a Network Switch?</a></li>
+<li><a href="https://www.cisco.com/c/en/us/products/routers/what-is-a-router.html" target="_blank" rel="noopener">Cisco — What is a Router?</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1918" target="_blank" rel="noopener">RFC 1918 — Address Allocation for Private Internets</a></li>
+</ul>
+<div class="callout">المحتوى تعليمي تمهيدي. التفاصيل العملية قد تختلف حسب نظام التشغيل ونوع الجهاز وتصميم الشبكة. في التدريب، استخدموا شبكة تملكونها أو لديكم تصريح واضح لاختبارها.</div>
+</section>
+<footer class="footer">Sunshine T Academy · Networking Fundamentals · Lecture 03 & 04<br>التعلّم خطوة بخطوة — افهم الفكرة، جرّبها، وبعدها اشرحها بطريقتك.</footer>
+</div>
+</body>
+</html>
