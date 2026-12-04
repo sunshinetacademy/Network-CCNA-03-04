@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sunshine T Academy | Networking — Lecture 3 & 4</title>
+<title>Sunshine T Academy | Networking — Lecture 3 & 4 (Updated)</title>
 <style>
 :root{--bg:#07111f;--panel:#101f33;--panel2:#132840;--ink:#edf6ff;--muted:#a9bdd2;--cyan:#46e0d0;--blue:#6ca8ff;--gold:#ffd166;--line:#29425e;--green:#79e2a7}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 15% 0%,#16365a 0,transparent 34%),radial-gradient(circle at 90% 15%,#123e48 0,transparent 25%),var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
@@ -58,7 +58,134 @@ a{color:var(--cyan)}.wrap{max-width:1100px;margin:auto;padding:24px}.hero{paddin
 <div class="card"><h4>مثال تقليدي</h4><p><span dir="ltr">IP: 192.168.1.10</span></p><p><span dir="ltr">Mask: 255.255.255.0</span></p><p>ويمكن كتابتها اختصارًا <span dir="ltr">/24</span>.</p></div>
 <div class="card"><h4>يعني إيه /24؟</h4><p>أول 24 بت مخصصة لجزء الشبكة، ويتبقى 8 بت لجزء الأجهزة. في شبكة IPv4 تقليدية /24، توجد 256 قيمة عنوان إجمالًا، وعادةً 254 عنوانًا قابلًا للإسناد للأجهزة في الشبكة المحلية المعتادة.</p></div>
 </div>
-<h3>5. تطبيق عملي: هل الجهازان في نفس الشبكة؟</h3>
+
+<h3>5. فهم Subnet Mask بالتفصيل — خطوة بخطوة</h3>
+<p>خلّينا نفهم الـ Subnet Mask من الصفر. عنوان IPv4 بيتكوّن من <b>32 bit</b>، متقسّمين إلى 4 Octets، وكل Octet فيه 8 bits. الـ Subnet Mask بتحدد أي bits تمثل جزء الشبكة (Network Portion)، وأي bits تمثل جزء الأجهزة (Host Portion).</p>
+
+<div class="callout">
+<b>الفكرة الذهبية:</b> في الـ Subnet Mask، الـ bits التي قيمتها 1 تشير إلى جزء الشبكة، والـ bits التي قيمتها 0 تشير إلى جزء الأجهزة. لازم تكون الـ 1s متصلة من الشمال، وبعدها الـ 0s.
+</div>
+
+<h3>5.1 يعني إيه 32 bit وOctet؟</h3>
+<p>كل رقم من الأرقام الأربعة في عنوان IPv4 يمثل 8 bits. وقيم الخانات الثنائية من اليسار إلى اليمين هي:</p>
+<div class="code">128   64   32   16   8   4   2   1</div>
+<p>مثلاً الرقم العشري 192 يساوي 128 + 64، وبالتالي تمثيله الثنائي هو:</p>
+<div class="code">192 = 11000000</div>
+<p>ومثال آخر: الرقم 224 يساوي 128 + 64 + 32، وبالتالي:</p>
+<div class="code">224 = 11100000</div>
+<p>أما 255 فكل الـ bits فيه تساوي 1:</p>
+<div class="code">255 = 11111111</div>
+
+<h3>5.2 نفهم /24 و/26 معناهم إيه؟</h3>
+<p>الشرطة المائلة والرقم بعدها اسمهم CIDR Prefix. الرقم بيقول لنا كام bit في بداية الـ Subnet Mask قيمتهم 1.</p>
+<div class="table-wrap"><table><thead><tr><th>CIDR</th><th>Subnet Mask</th><th>Network bits</th><th>Host bits</th></tr></thead><tbody>
+<tr><td dir="ltr">/8</td><td dir="ltr">255.0.0.0</td><td>8</td><td>24</td></tr>
+<tr><td dir="ltr">/16</td><td dir="ltr">255.255.0.0</td><td>16</td><td>16</td></tr>
+<tr><td dir="ltr">/20</td><td dir="ltr">255.255.240.0</td><td>20</td><td>12</td></tr>
+<tr><td dir="ltr">/24</td><td dir="ltr">255.255.255.0</td><td>24</td><td>8</td></tr>
+<tr><td dir="ltr">/25</td><td dir="ltr">255.255.255.128</td><td>25</td><td>7</td></tr>
+<tr><td dir="ltr">/26</td><td dir="ltr">255.255.255.192</td><td>26</td><td>6</td></tr>
+<tr><td dir="ltr">/27</td><td dir="ltr">255.255.255.224</td><td>27</td><td>5</td></tr>
+<tr><td dir="ltr">/28</td><td dir="ltr">255.255.255.240</td><td>28</td><td>4</td></tr>
+<tr><td dir="ltr">/29</td><td dir="ltr">255.255.255.248</td><td>29</td><td>3</td></tr>
+<tr><td dir="ltr">/30</td><td dir="ltr">255.255.255.252</td><td>30</td><td>2</td></tr>
+</tbody></table></div>
+<div class="card"><h4>مثال /24</h4><div class="code">11111111.11111111.11111111.00000000
+255.255.255.0</div><p>أول 24 bit = Network، وآخر 8 bits = Hosts.</p></div>
+<div class="card"><h4>مثال /26</h4><div class="code">11111111.11111111.11111111.11000000
+255.255.255.192</div><p>أول 26 bit = Network، وآخر 6 bits = Hosts.</p></div>
+
+<h3>5.3 إزاي نحوّل CIDR إلى Subnet Mask؟</h3>
+<ol class="steps">
+<li>نكتب عدد الـ 1s المطلوب حسب الـ Prefix. مثال /26 يعني 26 واحد.</li>
+<li>نوزع الـ bits على أربع مجموعات، كل مجموعة 8 bits.</li>
+<li>نحوّل كل مجموعة ثنائية إلى رقم عشري باستخدام القيم 128، 64، 32، 16، 8، 4، 2، 1.</li>
+<li>نجمع الأرقام الناتجة ونكتبها في صورة أربع خانات مفصولة بنقاط.</li>
+</ol>
+<p><b>مثال كامل: /26</b></p>
+<div class="code">11111111 . 11111111 . 11111111 . 11000000
+   255   .   255   .   255   .   192</div>
+<p>إذن <b>/26 = 255.255.255.192</b>.</p>
+
+<h3>5.4 أمثلة متنوعة على تحويل الـ Prefix</h3>
+<div class="grid">
+<div class="card"><h4>مثال 1: /24</h4><div class="code">11111111.11111111.11111111.00000000
+255.255.255.0</div><p>24 Network bits و8 Host bits.</p></div>
+<div class="card"><h4>مثال 2: /27</h4><div class="code">11111111.11111111.11111111.11100000
+255.255.255.224</div><p>27 Network bits و5 Host bits.</p></div>
+<div class="card"><h4>مثال 3: /20</h4><div class="code">11111111.11111111.11110000.00000000
+255.255.240.0</div><p>16 bits كاملة في أول Octetين، و4 bits في الـ Octet الثالث.</p></div>
+</div>
+
+<h3>5.5 إزاي نختار Subnet Mask حسب عدد الأجهزة؟</h3>
+<p>لو عندنا عدد أجهزة مطلوب تستوعبه الشبكة، بنحسب عدد Host bits المناسب. في الشبكات التقليدية المعتادة بنستخدم المعادلة:</p>
+<div class="callout"><b>عدد العناوين القابلة للاستخدام = 2<sup>h</sup> − 2</b><br>حيث h هو عدد الـ Host bits. بنطرح عنوان Network Address وعنوان Broadcast Address. توجد استثناءات خاصة مثل /31 في وصلات point-to-point، ودي مش ضمن أمثلتنا التمهيدية.</div>
+<ol class="steps">
+<li>حدد عدد الأجهزة المطلوبة.</li>
+<li>جرّب أصغر قيمة h تحقق: 2<sup>h</sup> − 2 أكبر من أو تساوي عدد الأجهزة.</li>
+<li>احسب الـ Prefix: عدد Network bits = 32 − h.</li>
+<li>حوّل الـ Prefix إلى Subnet Mask.</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>المطلوب</th><th>Host bits (h)</th><th>Prefix</th><th>Subnet Mask</th><th>Usable addresses</th></tr></thead><tbody>
+<tr><td>12 جهاز</td><td>4</td><td dir="ltr">/28</td><td dir="ltr">255.255.255.240</td><td>14</td></tr>
+<tr><td>50 جهاز</td><td>6</td><td dir="ltr">/26</td><td dir="ltr">255.255.255.192</td><td>62</td></tr>
+<tr><td>100 جهاز</td><td>7</td><td dir="ltr">/25</td><td dir="ltr">255.255.255.128</td><td>126</td></tr>
+</tbody></table></div>
+
+<h3>5.6 حل أمثلة عدد الأجهزة بالتفصيل</h3>
+<div class="card"><h4>مثال A: محتاجين شبكة لـ 50 جهاز</h4>
+<p>نجرّب h=5: ‏2<sup>5</sup>−2 = 30، وده مش كفاية. نجرّب h=6: ‏2<sup>6</sup>−2 = 62، وده يكفي.</p>
+<p>إذن Prefix = 32−6 = <b>/26</b>، والـ Subnet Mask هي <b dir="ltr">255.255.255.192</b>. الشبكة توفر 62 عنوانًا قابلًا للاستخدام.</p></div>
+<div class="card"><h4>مثال B: محتاجين شبكة لـ 100 جهاز</h4>
+<p>h=6 يوفر 62 عنوانًا فقط، فلا يكفي. h=7 يوفر 2<sup>7</sup>−2 = 126 عنوانًا.</p>
+<p>إذن Prefix = 32−7 = <b>/25</b>، والـ Subnet Mask هي <b dir="ltr">255.255.255.128</b>.</p></div>
+<div class="card"><h4>مثال C: محتاجين شبكة لـ 12 جهاز</h4>
+<p>h=3 يوفر 6 عناوين فقط، فلا يكفي. h=4 يوفر 14 عنوانًا.</p>
+<p>إذن Prefix = 32−4 = <b>/28</b>، والـ Subnet Mask هي <b dir="ltr">255.255.255.240</b>.</p></div>
+
+<h3>5.7 إزاي نقرأ Subnet Mask ونرجع منها إلى Prefix؟</h3>
+<p>بنحوّل كل Octet إلى Binary، ثم نعدّ عدد الـ 1s المتصلة من الشمال.</p>
+<div class="code">255.255.255.192
+11111111.11111111.11111111.11000000
+8 + 8 + 8 + 2 = 26
+إذن Prefix = /26</div>
+<div class="code">255.255.240.0
+11111111.11111111.11110000.00000000
+8 + 8 + 4 = 20
+إذن Prefix = /20</div>
+
+<h3>5.8 مثال تطبيقي يجمع الـ IP والـ Mask</h3>
+<p>عندنا الجهاز التالي:</p>
+<div class="code">IP Address: 192.168.1.70
+Subnet Mask: 255.255.255.192
+CIDR: /26</div>
+<ul>
+<li>عدد Host bits = 32−26 = 6 bits.</li>
+<li>إجمالي العناوين في كل Subnet = 2<sup>6</sup> = 64 عنوانًا.</li>
+<li>العناوين القابلة للاستخدام في الشبكة التقليدية = 64−2 = 62.</li>
+<li>العنوان <span dir="ltr">192.168.1.70</span> يقع ضمن المجال الذي يبدأ عند <span dir="ltr">192.168.1.64</span> في هذا المثال.</li>
+</ul>
+<div class="callout warning"><b>ملاحظة تعليمية:</b> تحديد Network Address وBroadcast Address لكل Subnet، وتقسيم شبكة كبيرة إلى عدة Subnets وحساب المجالات بالكامل، هو موضوع Subnetting العملي. هنا بنبني الأساس لفهم الـ Mask واختيارها، ثم نتوسع في الحسابات في جزء Subnetting.</div>
+
+<h3>5.9 أخطاء شائعة لازم نتجنبها</h3>
+<ul>
+<li>اعتبار /24 هو 24 جهازًا؛ الصحيح أنه يعني 24 Network bits.</li>
+<li>الخلط بين عدد العناوين الكلي وعدد العناوين القابلة للاستخدام.</li>
+<li>الاعتقاد أن كل Octet في الـ Mask لازم يكون 255 أو 0؛ قد يظهر رقم وسيط مثل 128 أو 192 أو 224 أو 240 أو 248 أو 252.</li>
+<li>كتابة الـ 0s قبل الـ 1s؛ ترتيب الـ Mask الصحيح يبدأ بواحدات متصلة ثم أصفار متصلة.</li>
+<li>اختيار Mask توفر عدد عناوين أقل من عدد الأجهزة المطلوبة.</li>
+</ul>
+
+<h3>5.10 تدريب سريع داخل المحاضرة</h3>
+<div class="quiz">
+<details><summary>س1: ما قيمة الـ Subnet Mask للـ /25؟</summary><div class="answer">255.255.255.128؛ لأن آخر Octet هو 10000000.</div></details>
+<details><summary>س2: كام Host bits في /27؟</summary><div class="answer">5 bits؛ لأن 32−27=5.</div></details>
+<details><summary>س3: هل /26 تستوعب 50 جهازًا في الشبكة التقليدية؟</summary><div class="answer">نعم؛ لأنها توفر 62 عنوانًا قابلًا للاستخدام.</div></details>
+<details><summary>س4: ما الـ Prefix للـ 255.255.240.0؟</summary><div class="answer">/20؛ لأن عدد الواحدات 8+8+4=20.</div></details>
+<details><summary>س5: ما الـ Mask المناسبة لـ 100 جهاز؟</summary><div class="answer">/25 = 255.255.255.128، وتوفر 126 عنوانًا قابلًا للاستخدام.</div></details>
+</div>
+
+<h3>6. تطبيق عملي: هل الجهازان في نفس الشبكة؟</h3>
 <p>لنفترض أن لدينا جهازين بالقيم التالية:</p>
 <div class="code">PC-A: 192.168.1.10 /24
 PC-B: 192.168.1.25 /24</div>
@@ -67,10 +194,10 @@ PC-B: 192.168.1.25 /24</div>
 <div class="code">PC-A: 192.168.1.10 /24
 PC-C: 192.168.2.25 /24</div>
 <p>هنا الشبكتان مختلفتان؛ التواصل بينهما يحتاج عادةً إلى جهاز توجيه (Router) أو طبقة ثالثة قادرة على التوجيه، مع وجود إعدادات صحيحة.</p>
-<h3>6. الفرق بين IP Address وMAC Address</h3>
+<h3>7. الفرق بين IP Address وMAC Address</h3>
 <div class="table-wrap"><table><thead><tr><th>IP Address</th><th>MAC Address</th></tr></thead><tbody><tr><td>عنوان منطقي يُستخدم للتوجيه بين الشبكات.</td><td>معرّف على مستوى طبقة ربط البيانات لواجهة الشبكة، ويُستخدم داخل الشبكة المحلية في Ethernet.</td></tr><tr><td>قد يتغير عند الانتقال لشبكة مختلفة.</td><td>غالبًا يكون مُعيّنًا للواجهة من المصنع، لكن يمكن تغييره برمجيًا في بعض الأنظمة.</td></tr><tr><td>مثال IPv4: <span dir="ltr">192.168.1.10</span></td><td>مثال: <span dir="ltr">A4:5E:60:12:34:56</span></td></tr></tbody></table></div>
 <div class="callout"><b>قاعدة سهلة للحفظ:</b> الـ IP بيساعد في معرفة الشبكة والوجهة المنطقية، والـ MAC بيساعد في توصيل الإطار داخل الشبكة المحلية. كل واحد له وظيفة مختلفة ومكمّلة للتاني.</div>
-<h3>نشاط داخل المحاضرة</h3>
+<h3>8. نشاط داخل المحاضرة</h3>
 <ol class="steps"><li>اكتب عنوان IP الخاص بجهازك من إعدادات الشبكة، لو متاح ومسموح في بيئة التدريب.</li><li>حدّد هل هو IPv4 أم IPv6.</li><li>اكتب الـ Subnet Mask والـ Default Gateway الظاهرين في الإعدادات.</li><li>ناقش مع المدرّب: هل العنوان Private أم Public؟ ولماذا؟ لا تنشر عنوانك العام أو معلومات اتصالك الخاصة في مكان عام.</li></ol>
 <h3>ملخص المحاضرة الثالثة</h3>
 <ul><li>IP عنوان منطقي لواجهة شبكة.</li><li>IPv4 طوله 32 بت، وIPv6 طوله 128 بت.</li><li>Private IP للاستخدام داخل الشبكات الخاصة، وPublic IP قابل للتوجيه على الإنترنت العام وفقًا للإعدادات.</li><li>Subnet Mask تحدد جزء الشبكة وجزء الأجهزة.</li><li>Default Gateway يساعد في الوصول إلى شبكات أخرى.</li><li>IP وMAC ليسا الشيء نفسه؛ لكل منهما دور مختلف.</li></ul>
@@ -163,6 +290,8 @@ Switch forwards the frame based on its MAC table</div>
 <ul>
 <li><a href="https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/" target="_blank" rel="noopener">Cloudflare Learning — What is an IP Address?</a></li>
 <li><a href="https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/" target="_blank" rel="noopener">Cloudflare Learning — What is a Subnet?</a></li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc1878.html" target="_blank" rel="noopener">RFC 1878 — Variable Length Subnet Table</a></li>
+<li><a href="https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html" target="_blank" rel="noopener">Cisco — IP Addressing and Subnetting for New Users</a></li>
 <li><a href="https://www.cisco.com/c/en/us/solutions/small-business/resource-center/networking/what-is-a-network-switch.html" target="_blank" rel="noopener">Cisco — What is a Network Switch?</a></li>
 <li><a href="https://www.cisco.com/c/en/us/products/routers/what-is-a-router.html" target="_blank" rel="noopener">Cisco — What is a Router?</a></li>
 <li><a href="https://www.rfc-editor.org/rfc/rfc1918" target="_blank" rel="noopener">RFC 1918 — Address Allocation for Private Internets</a></li>
